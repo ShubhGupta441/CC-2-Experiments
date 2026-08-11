@@ -1,0 +1,44 @@
+Experiment 3.1 Implement Queue using Stack (Leetcode problem 232)
+Aim::Implement a first in first out (FIFO) queue using only two stacks. The implemented queue should support all the functions of a normal queue (push, peek, pop, and empty).
+Algorithm::  1. Create two stacks: stack1 and stack2.
+             2. PUSH(x):
+              - Push x into stack1.
+             3. POP():
+              - If stack2 is empty: Move all elements from stack1 to stack2.
+              - Pop and return top of stack2.
+             4. PEEK():
+              - If stack2 is empty:Move all elements from stack1 to stack2.
+              - Return top of stack2.
+             5. EMPTY():
+              - Return true if both stacks are empty.
+Code::
+class MyQueue {
+    stack<int> S1, S2;
+public:
+    void push(int x) {
+        S1.push(x);
+    }
+    int pop() {
+        if (S2.empty()) {
+            while (!S1.empty()) {
+                S2.push(S1.top());
+                S1.pop();
+            }
+        }
+        int x = S2.top();
+        S2.pop();
+        return x;
+    }
+    int peek() {
+        if (S2.empty()) {
+            while (!S1.empty()) {
+                S2.push(S1.top());
+                S1.pop();
+            }
+        }
+        return S2.top();
+    }
+    bool empty() {
+        return S1.empty() && S2.empty();
+    }
+};
